@@ -1,0 +1,8 @@
+# Ignore sensitive configs
+config/config.ps1
+
+# Ignore logs
+logs/
+
+# Ignore binaries
+installer/
