@@ -388,7 +388,28 @@ try {
     }
 
     Start-Sleep -Seconds $InstallWaitTime
+    # ==============================
+    # STEP 3: RTP ON (Defender OFF)
+    # ==============================
 
+    Write-Host "===== APPLYING RTP ON POLICY ====="
+
+    Assign-Policy $Policy_RTP_ON
+
+    Start-Sleep -Seconds $PolicyWaitTime
+
+    if ((Check-Defender) -eq $false) {
+        Write-Host "PASS: Defender OFF (Bitdefender RTP ON)"
+        Log "PASS: Defender OFF (Bitdefender RTP ON)"
+        Add-ReportEntry "Policy RTP ON" "PASS" "Windows Defender OFF - Bitdefender RTP ON working correctly"
+    }
+    else {
+        Write-Host "FAIL: Defender still ON"
+        Log "FAIL: Defender still ON"
+        Add-ReportEntry "Policy RTP ON" "FAIL" "Windows Defender still ON after RTP ON policy applied"
+    }
+
+    Start-Sleep -Seconds $InstallWaitTime
     Write-Host "===== COMPLETE ====="
     Log "PASS: All checks passed"
 
